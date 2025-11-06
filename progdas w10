@@ -1,0 +1,98 @@
+#include <iostream>
+#include <iomanip>
+#include <string>
+using namespace std;
+
+struct studentType {
+    string firstName;
+    string lastName;
+    int testScore;
+    char grade;
+};
+
+
+const int NUM_STUDENTS = 10;
+
+
+void inputData(studentType s[], int n);
+void setGrade(studentType s[], int n);
+int getHighest(const studentType s[], int n);
+void showHighest(const studentType s[], int n, int high);
+void showAll(const studentType s[], int n);
+
+int main() {
+    studentType students[NUM_STUDENTS];
+
+ 
+    inputData(students, NUM_STUDENTS);
+
+    setGrade(students, NUM_STUDENTS);
+
+    showAll(students, NUM_STUDENTS);
+
+  
+    int high = getHighest(students, NUM_STUDENTS);
+    cout << "\nNilai tertinggi: " << high << endl;
+    cout << "Mahasiswa dengan nilai tertinggi:\n";
+    showHighest(students, NUM_STUDENTS, high);
+
+    return 0;
+}
+
+
+void inputData(studentType s[], int n) {
+    cout << "Masukkan nama depan, nama belakang, dan nilai ujian (0–100):\n";
+    for (int i = 0; i < n; i++) {
+        cout << "Mahasiswa ke-" << i + 1 << ": ";
+        cin >> s[i].firstName >> s[i].lastName >> s[i].testScore;
+    }
+}
+
+
+void setGrade(studentType s[], int n) {
+    for (int i = 0; i < n; i++) {
+        int skor = s[i].testScore;
+        if (skor >= 90) s[i].grade = 'A';
+        else if (skor >= 80) s[i].grade = 'B';
+        else if (skor >= 70) s[i].grade = 'C';
+        else if (skor >= 60) s[i].grade = 'D';
+        else s[i].grade = 'F';
+    }
+}
+
+int getHighest(const studentType s[], int n) {
+    int maxScore = s[0].testScore;
+    for (int i = 1; i < n; i++) {
+        if (s[i].testScore > maxScore)
+            maxScore = s[i].testScore;
+    }
+    return maxScore;
+}
+
+
+void showHighest(const studentType s[], int n, int high) {
+    for (int i = 0; i < n; i++) {
+        if (s[i].testScore == high)
+            cout << left << setw(20)
+                 << (s[i].lastName + ", " + s[i].firstName) << endl;
+    }
+}
+
+
+void showAll(const studentType s[], int n) {
+    cout << "\nDaftar Nilai Mahasiswa:\n";
+    cout << left << setw(20) << "Nama"
+         << setw(10) << "Nilai"
+         << "Grade" << endl;
+    cout << "-----------------------------------\n";
+
+    for (int i = 0; i < n; i++) {
+        cout << left << setw(20)
+             << (s[i].lastName + ", " + s[i].firstName)
+             << setw(10) << s[i].testScore
+             << s[i].grade << endl;
+    }
+}
+
+
+
